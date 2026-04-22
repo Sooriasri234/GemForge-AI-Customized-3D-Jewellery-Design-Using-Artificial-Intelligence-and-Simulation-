@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">🏢 GEMFORGE AI - Admin Dashboard</h2>
+
+<!-- 📊 STAT CARDS -->
+<div class="row text-center mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow bg-primary text-white p-3">
+            <h5>Total Requests</h5>
+            <h2>{{ total }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow bg-success text-white p-3">
+            <h5>Approved</h5>
+            <h2>{{ approved }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow bg-danger text-white p-3">
+            <h5>Rejected</h5>
+            <h2>{{ rejected }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow bg-warning text-dark p-3">
+            <h5>Pending</h5>
+            <h2>{{ pending }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- 🚀 SYSTEM STATUS -->
+<div class="card shadow p-4">
+    <h4>🚀 System Status</h4>
+    <p class="text-success fw-bold">✔ All modules are functioning properly</p>
+
+    <hr>
+
+    <h5>📌 Modules Overview:</h5>
+    <ul>
+        <li>👤 Client Module – Submit Jewellery Requests</li>
+        <li>🎨 Designer Module – Select & Assign Designs</li>
+        <li>💰 Cost Module – Calculate Pricing</li>
+        <li>🧑‍💼 Manager Module – Approve / Reject</li>
+        <li>🏢 Admin Module – Monitor System</li>
+    </ul>
+</div>
+
+{% endblock %}

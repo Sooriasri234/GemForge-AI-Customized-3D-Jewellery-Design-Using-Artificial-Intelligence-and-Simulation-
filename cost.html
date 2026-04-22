@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">💎 Jewelry Cost Estimation</h2>
+
+<div class="row g-4">
+
+    <!-- ========================= -->
+    <!-- 🧾 INPUT FORM -->
+    <!-- ========================= -->
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+
+            <h4 class="mb-3">Enter Details</h4>
+
+            <div class="mb-3">
+                <label class="form-label">Metal Type</label>
+                <select id="metal" class="form-control">
+                    <option value="6000">Gold (₹6000/g)</option>
+                    <option value="3000">Platinum (₹3000/g)</option>
+                    <option value="80">Silver (₹80/g)</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Weight (grams)</label>
+                <input type="number" id="weight" class="form-control" value="10">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Stone Cost (₹)</label>
+                <input type="number" id="stone" class="form-control" value="0">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Making Charges (%)</label>
+                <input type="number" id="making" class="form-control" value="10">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Design Charges (₹)</label>
+                <input type="number" id="design" class="form-control" value="500">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">GST (%)</label>
+                <input type="number" id="gst" class="form-control" value="3">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Discount (%)</label>
+                <input type="number" id="discount" class="form-control" value="0">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- 💰 COST BREAKDOWN -->
+    <!-- ========================= -->
+    <div class="col-md-6">
+        <div class="card shadow p-4 cost-box">
+
+            <h4 class="mb-3">💰 Cost Breakdown</h4>
+
+            <p><span>Metal Cost</span> <span>₹<span id="metalCost">0</span></span></p>
+            <p><span>Making Charges</span> <span>₹<span id="makingCost">0</span></span></p>
+            <p><span>Stone Cost</span> <span>₹<span id="stoneCost">0</span></span></p>
+            <p><span>Design Charges</span> <span>₹<span id="designCost">0</span></span></p>
+
+            <hr>
+
+            <p><strong>Subtotal</strong> <span>₹<span id="subtotal">0</span></span></p>
+            <p><span>GST</span> <span>₹<span id="tax">0</span></span></p>
+            <p><span>Discount</span> <span>₹<span id="discountValue">0</span></span></p>
+
+            <hr>
+
+            <h3 style="color:#22c55e; display:flex; justify-content:space-between;">
+                <span>Total</span>
+                <span>₹<span id="total">0</span></span>
+            </h3>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- ⚡ JAVASCRIPT LOGIC -->
+<!-- ========================= -->
+<script>
+
+function calculate() {
+
+    let price = parseFloat(document.getElementById("metal").value) || 0;
+    let weight = parseFloat(document.getElementById("weight").value) || 0;
+    let stone = parseFloat(document.getElementById("stone").value) || 0;
+    let making = parseFloat(document.getElementById("making").value) || 0;
+    let design = parseFloat(document.getElementById("design").value) || 0;
+    let gst = parseFloat(document.getElementById("gst").value) || 0;
+    let discount = parseFloat(document.getElementById("discount").value) || 0;
+
+    let metalCost = price * weight;
+    let makingCost = metalCost * (making / 100);
+
+    let subtotal = metalCost + makingCost + stone + design;
+    let tax = subtotal * (gst / 100);
+    let discountValue = subtotal * (discount / 100);
+
+    let total = subtotal + tax - discountValue;
+
+    document.getElementById("metalCost").innerText = metalCost.toFixed(2);
+    document.getElementById("makingCost").innerText = makingCost.toFixed(2);
+    document.getElementById("stoneCost").innerText = stone.toFixed(2);
+    document.getElementById("designCost").innerText = design.toFixed(2);
+
+    document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+    document.getElementById("tax").innerText = tax.toFixed(2);
+    document.getElementById("discountValue").innerText = discountValue.toFixed(2);
+    document.getElementById("total").innerText = total.toFixed(2);
+}
+
+// 🔥 Auto update
+document.querySelectorAll("input, select").forEach(el => {
+    el.addEventListener("input", calculate);
+});
+
+// Initial run
+calculate();
+
+</script>
+
+{% endblock %}

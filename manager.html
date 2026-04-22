@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">🧑‍💼 Manager Dashboard</h2>
+
+<!-- 🔥 STATUS SUMMARY -->
+<div class="row mb-4 text-center">
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>⏳ Pending</h5>
+            <h2 class="text-warning">{{ pending_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>✅ Approved</h5>
+            <h2 class="text-success">{{ approved_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>❌ Rejected</h5>
+            <h2 class="text-danger">{{ rejected_count }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- 🔥 TABLE -->
+<div class="card shadow p-3">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover text-center align-middle">
+
+            <thead style="background-color:#020617; color:#facc15;">
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Material</th>
+                    <th>Stone</th>
+                    <th>Budget</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% if requests %}
+                {% for r in requests %}
+
+                    {% set status = (r.status | default("Pending")) | trim %}
+
+                    <tr class="
+                        {% if status == 'Approved' %}row-approved
+                        {% elif status == 'Rejected' %}row-rejected
+                        {% else %}row-pending
+                        {% endif %}
+                    ">
+
+                        <td>{{ r.id }}</td>
+                        <td>{{ r.jewelry_type }}</td>
+                        <td>{{ r.material }}</td>
+                        <td>{{ r.stone }}</td>
+                        <td>₹{{ r.budget }}</td>
+
+                       <td>
+                            {% if r.status and r.status.strip().lower() == "approved" %}
+                                <span class="badge bg-success">Approved</span>
+                            {% elif r.status and r.status.strip().lower() == "rejected" %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% elif r.status and r.status.strip().lower() == "design selected" %}
+                                <span class="badge bg-info">Design Selected</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if r.status and r.status.strip().lower() in ["pending", "design selected"] %}
+                                <a href="/approve/{{ r.id }}" class="btn btn-success btn-sm mb-1 w-100">
+                                    ✔ Approve
+                                </a>
+                                <a href="/reject/{{ r.id }}" class="btn btn-danger btn-sm w-100">
+                                    ✖ Reject
+                                </a>
+                            {% else %}
+                                <span class="text-muted">No Action</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="7">
+                        <div class="alert alert-info">No requests available</div>
+                    </td>
+                </tr>
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- 🔥 CUSTOM ROW COLORS -->
+<style>
+
+.row-approved {
+    background-color: #1e293b;
+    border-left: 5px solid #22c55e;
+}
+
+.row-rejected {
+    background-color: #1e293b;
+    border-left: 5px solid #ef4444;
+}
+
+.row-pending {
+    background-color: #1e293b;
+    border-left: 5px solid #facc15;
+}
+
+</style>
+
+{% endblock %}

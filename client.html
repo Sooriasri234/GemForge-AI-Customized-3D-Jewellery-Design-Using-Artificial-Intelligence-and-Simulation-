@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+    <h2 class="mb-3">💎 Customize Your Jewellery</h2>
+
+    <!-- 🔥 IMPORTANT: enctype added -->
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label>Jewellery Type</label>
+            <input class="form-control" name="type" placeholder="Ring / Necklace" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Material</label>
+            <select class="form-control" name="material" required>
+                <option value="">Select Material</option>
+                <option>Gold</option>
+                <option>Silver</option>
+                <option>Platinum</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Stone</label>
+            <input class="form-control" name="stone" placeholder="Diamond / Ruby" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Budget</label>
+            <input class="form-control" type="number" name="budget" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea class="form-control" name="description" placeholder="Enter design details..." required></textarea>
+        </div>
+
+        <!-- 🔥 THIS FIXES YOUR ERROR -->
+        <div class="mb-3">
+            <label>Upload Reference Image</label>
+            <input type="file" class="form-control" name="image" accept="image/*" required>
+        </div>
+
+        <button class="btn btn-primary w-100">Submit Design</button>
+
+    </form>
+</div>
+
+{% endblock %}

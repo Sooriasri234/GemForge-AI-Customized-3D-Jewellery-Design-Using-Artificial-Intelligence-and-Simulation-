@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center" style="height: 80vh;">
+    <div class="col-md-4">
+
+        <div class="card shadow p-4">
+            <h3 class="text-center mb-4">🔐 Login - GEMFORGE AI</h3>
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label>Username</label>
+                    <input class="form-control" type="text" name="username" placeholder="Enter Username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Select Role</label>
+                    <select class="form-control" name="role">
+                        <option value="client">Client</option>
+                        <option value="designer">Designer</option>
+                        <option value="manager">Manager</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <div class="d-grid">
+                    <button class="btn btn-dark">Login</button>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
